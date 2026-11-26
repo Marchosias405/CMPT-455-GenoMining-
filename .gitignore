@@ -5,4 +5,7 @@ __pycache__/
 .ipynb_checkpoints/
 .env
 *.pyc
-data/
+/data/*
+!/data/processed/
+/data/processed/*
+!/data/processed/cohort.csv
