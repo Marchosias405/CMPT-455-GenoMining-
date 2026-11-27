@@ -1,0 +1,16 @@
+{
+  "selected_experiment": "xgboost__all",
+  "selection_metric": "development grouped-CV average precision",
+  "selection_cv_ap": 0.23168285498209645,
+  "selection_used_test": false,
+  "model_choices_source": "development CV in this notebook",
+  "preprocessing_fit_split": "development",
+  "base_model_fit_split": "development",
+  "calibration": "sigmoid on independent calibration patients; base models frozen",
+  "threshold": 0.5,
+  "base_models_refit_during_calibration": false,
+  "cohort_sha256": "ac0da927f8e29ad1bc71bd0e5230b2ee41cba4286a3b51238a9eb292153046ca",
+  "test_encounters": 19927,
+  "test_patients": 14005,
+  "patient_overlap_between_splits": 0
+}

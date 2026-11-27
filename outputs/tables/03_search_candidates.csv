@@ -1,0 +1,31 @@
+experiment,candidate,selected,parameters,mean_cv_ap,std_cv_ap,mean_cv_roc_auc
+logistic_regression__all,0,True,{},0.2175071775497215,0.005485102837412289,0.6618318432802337
+logistic_regression__all,1,False,"{""class_weight"": ""balanced"", ""C"": 10}",0.21668642832824866,0.005656565490558907,0.6630682652699453
+logistic_regression__all,2,False,"{""class_weight"": ""balanced"", ""C"": 1}",0.21690771562471606,0.005743422103624271,0.6635747947560369
+logistic_regression__all,3,False,"{""class_weight"": null, ""C"": 10}",0.2171301961940652,0.005149672254619083,0.6611968356785252
+logistic_regression__all,4,False,"{""class_weight"": ""balanced"", ""C"": 0.1}",0.21707081197000822,0.0061432018273196816,0.6644116081993687
+logistic_regression__mi20,0,True,{},0.2181855329174463,0.006410734379649811,0.6630559860991538
+logistic_regression__mi20,1,False,"{""class_weight"": ""balanced"", ""C"": 10}",0.21752224957442143,0.006916199671905339,0.6648696058367084
+logistic_regression__mi20,2,False,"{""class_weight"": ""balanced"", ""C"": 1}",0.21757150648694829,0.006926382512291528,0.6650122450687992
+logistic_regression__mi20,3,False,"{""class_weight"": null, ""C"": 10}",0.21801781651525903,0.006333755733129954,0.6627284081256805
+logistic_regression__mi20,4,False,"{""class_weight"": ""balanced"", ""C"": 0.1}",0.21747605802042083,0.006974183655982733,0.665525352375858
+random_forest__all,0,True,{},0.22567599106578817,0.008603283221019921,0.670487141012579
+random_forest__all,1,False,"{""min_samples_leaf"": 5, ""max_depth"": 12, ""class_weight"": ""balanced""}",0.21012561476366237,0.007178046190483954,0.6650337952847031
+random_forest__all,2,False,"{""min_samples_leaf"": 15, ""max_depth"": 12, ""class_weight"": null}",0.22492886238805862,0.0101137350152547,0.6710642419852001
+random_forest__all,3,False,"{""min_samples_leaf"": 30, ""max_depth"": 8, ""class_weight"": ""balanced""}",0.20764043284381803,0.006105241419992128,0.6653106216653711
+random_forest__all,4,False,"{""min_samples_leaf"": 30, ""max_depth"": 18, ""class_weight"": ""balanced""}",0.21332910674796085,0.008724881392245984,0.6686899869425791
+random_forest__mi20,0,True,{},0.22642759219060835,0.009522054280080855,0.6710023560301538
+random_forest__mi20,1,False,"{""min_samples_leaf"": 5, ""max_depth"": 12, ""class_weight"": ""balanced""}",0.21512199988973818,0.009647922553457663,0.6672104718990777
+random_forest__mi20,2,False,"{""min_samples_leaf"": 15, ""max_depth"": 12, ""class_weight"": null}",0.22489086802923106,0.009750925694973515,0.6703942306736497
+random_forest__mi20,3,False,"{""min_samples_leaf"": 30, ""max_depth"": 8, ""class_weight"": ""balanced""}",0.21100103011716334,0.006575001269656737,0.665796849433714
+random_forest__mi20,4,False,"{""min_samples_leaf"": 30, ""max_depth"": 18, ""class_weight"": ""balanced""}",0.2140499643362455,0.007826426018046083,0.6697695165121911
+xgboost__all,0,False,{},0.2257691670745517,0.006498073206930822,0.6697919601574039
+xgboost__all,1,False,"{""subsample"": 1.0, ""min_child_weight"": 10, ""max_depth"": 2, ""learning_rate"": 0.03}",0.21879380579628563,0.004851903772303754,0.6623599853840891
+xgboost__all,2,False,"{""subsample"": 0.8, ""min_child_weight"": 1, ""max_depth"": 2, ""learning_rate"": 0.08}",0.22310784619363205,0.0063670463094751785,0.6690518836262968
+xgboost__all,3,False,"{""subsample"": 1.0, ""min_child_weight"": 1, ""max_depth"": 2, ""learning_rate"": 0.03}",0.21858607655168028,0.005707576969769077,0.6626205717753519
+xgboost__all,4,True,"{""subsample"": 1.0, ""min_child_weight"": 1, ""max_depth"": 5, ""learning_rate"": 0.08}",0.23168285498209645,0.004400946571695281,0.6727590553105107
+xgboost__mi20,0,False,{},0.2273210641217592,0.005739839665793328,0.6701340032522832
+xgboost__mi20,1,False,"{""subsample"": 1.0, ""min_child_weight"": 10, ""max_depth"": 2, ""learning_rate"": 0.03}",0.2188625228348921,0.004883393703231676,0.6623828746859062
+xgboost__mi20,2,False,"{""subsample"": 0.8, ""min_child_weight"": 1, ""max_depth"": 2, ""learning_rate"": 0.08}",0.223247746163377,0.006367760284345023,0.6693248637889468
+xgboost__mi20,3,False,"{""subsample"": 1.0, ""min_child_weight"": 1, ""max_depth"": 2, ""learning_rate"": 0.03}",0.21860904899009723,0.00591403848269757,0.6625727746493033
+xgboost__mi20,4,True,"{""subsample"": 1.0, ""min_child_weight"": 1, ""max_depth"": 5, ""learning_rate"": 0.08}",0.23149098691602266,0.0062148018733593526,0.6732908318017579

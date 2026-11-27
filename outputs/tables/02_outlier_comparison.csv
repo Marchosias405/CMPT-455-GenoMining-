@@ -1,0 +1,4 @@
+,Flagged,Flagged (%),"Early readmission, flagged (%)","Early readmission, unflagged (%)"
+Isolation Forest,360,3.0,24.444444444444443,11.237113402061857
+Local Outlier Factor,360,3.0,16.944444444444446,11.469072164948454
+Elliptic Envelope,360,3.0,17.77777777777778,11.443298969072165
