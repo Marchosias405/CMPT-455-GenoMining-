@@ -17,8 +17,10 @@ Open the notebooks in order and select **Runtime → Run all** in each one.
 | [03 · Training and evaluation](https://colab.research.google.com/github/Marchosias405/CMPT-455-GenoMining-/blob/colab-runnable/notebooks/03_training_evaluation.ipynb) | Patient-grouped CV, fold-specific preprocessing and MI, model tuning, calibration and held-out evaluation | Cohort → CV and test tables and figures |
 
 The setup cells install the pinned analysis packages in Colab. Notebook 01 downloads
-and verifies `diabetic_data.csv` from the public Kaggle mirror. Notebooks 02 and 03
-reuse the cohort when available and regenerate it from Kaggle in a fresh runtime.
+and verifies `diabetic_data.csv` from the public Kaggle mirror, then saves
+`data/processed/cohort.csv`. Notebooks 02 and 03 read that generated file.
+If Colab opens a separate runtime, download `cohort.csv` from notebook 01's Files
+panel and upload it to `data/processed/` in the new runtime before choosing **Run all**.
 Results appear under `outputs/` in each notebook's Files panel.
 
 For local Jupyter, install `requirements.txt` in the notebook's Python environment
@@ -28,7 +30,7 @@ GB of RAM. CPU runtimes are sufficient.
 
 ## Dataset
 
-The notebooks download the [Kaggle mirror](https://www.kaggle.com/datasets/brandao/diabetes)
+Notebook 01 downloads the [Kaggle mirror](https://www.kaggle.com/datasets/brandao/diabetes)
 of [UCI Diabetes 130-US Hospitals, 1999–2008](https://doi.org/10.24432/C5230J).
 The Kaggle CSV is normalized to LF line endings and checked against the project
 reference before use.
