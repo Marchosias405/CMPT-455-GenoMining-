@@ -12,7 +12,7 @@ We use information available at discharge to estimate whether a patient will hav
 
 ## Run in Google Colab
 
-On this branch choose **Code → Download ZIP**. In a blank CPU Colab notebook, upload the ZIP to the **Files** sidebar as `team.zip`. Run this cell. The final command saves all three executed notebooks in the runtime’s **Files** sidebar as `executed.zip`.
+On this branch choose **Code → Download ZIP**. In a blank CPU Colab notebook, upload it to **Files** as `team.zip`, wait for the upload to finish, then run this cell. After all three notebooks finish, download `verified-run.zip` from **Files** for the executed notebooks, result tables and figures.
 
 ```bash
 %%bash
@@ -24,17 +24,25 @@ python -m pip install -q uv
 uv venv --python 3.12 .venv
 uv pip install --python .venv/bin/python -r requirements.txt
 export IPYTHONDIR="$work/ipython" JUPYTER_CONFIG_DIR="$work/jupyter-config"
+export MPLBACKEND=module://matplotlib_inline.backend_inline
 .venv/bin/python -m ipykernel install --sys-prefix --name python3
 .venv/bin/python - <<'PY'
 import json, sys
 from pathlib import Path
 spec = Path(sys.prefix) / "share/jupyter/kernels/python3/kernel.json"
 kernel = json.loads(spec.read_text())
-kernel["argv"].append("--IPKernelApp.kernel_class=ipykernel.ipkernel.IPythonKernel")
+# The project kernel uses its own packages and inline plots in Colab.
+kernel["argv"].extend([
+    "--IPKernelApp.kernel_class=ipykernel.ipkernel.IPythonKernel",
+    "--IPKernelApp.extensions=[]",
+    "--IPKernelApp.extra_extensions=[]",
+])
 spec.write_text(json.dumps(kernel))
 PY
 JUPYTER_PATH="$PWD/.venv/share/jupyter" .venv/bin/jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=7200 notebooks/*.ipynb
-zip -q /content/executed.zip notebooks/*.ipynb
+zip -q "$work/verified-run.zip" notebooks/*.ipynb outputs/tables/* outputs/figures/*
+cp "$work/verified-run.zip" /content/verified-run.zip
+echo "All three notebooks finished. Download verified-run.zip from Files."
 ```
 
 ## Run locally in PowerShell
