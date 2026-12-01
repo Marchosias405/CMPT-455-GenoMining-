@@ -11,3 +11,5 @@ __pycache__/
 !/data/processed/cohort.csv
 
 CMPT_455_Milestone_1.pdf
+.DS_Store
+/config.json
