@@ -31,7 +31,7 @@ zip -q /content/executed.zip notebooks/*.ipynb
 ## Run locally in PowerShell
 
 ```powershell
-git clone --branch codex/rubric-review --single-branch https://github.com/Marchosias405/CMPT-455-GenoMining-.git GenoMining
+git clone --branch rubric-review --single-branch https://github.com/Marchosias405/CMPT-455-GenoMining-.git GenoMining
 cd GenoMining
 py -3.12 -m venv .venv
 .\.venv\Scripts\python -m pip install -r requirements.txt
