@@ -1,6 +1,6 @@
 # Predicting hospital readmission among patients with diabetes
 
-**GenoMining** · Simon Doan, Ertugrul Yurtseven and Kazi Boni Amin
+**Team GenoMining**
 
 We use information available at discharge to estimate whether a patient will have a recorded hospital readmission within 30 days. The two source CSVs are included in `data/`. After excluding death and hospice discharges, 11,314 of 99,343 encounters had an early readmission. [UCI dataset and license](https://doi.org/10.24432/C5230J)
 
@@ -9,6 +9,14 @@ We use information available at discharge to estimate whether a patient will hav
 | [01 · Data preparation](notebooks/01_eda_preprocessing.ipynb) | Check the data, split by patient, explore distributions and rank features. |
 | [02 · Clusters and outliers](notebooks/02_clustering_outliers.ipynb) | Compare three clustering methods and three outlier detectors using scores, plots and encounter profiles. |
 | [03 · Classification](notebooks/03_classification.ipynb) | Tune logistic regression, random forest and XGBoost with five-fold grouped cross-validation. Compare all inputs with the top 20, calibrate probabilities and evaluate on held-out patients. |
+
+## Team contributions
+
+| Member | Assigned clustering method | Assigned outlier detector | Assigned classifier | Code contributions |
+|---|---|---|---|---|
+| Simon Doan | MiniBatch K-Means | Isolation Forest | Logistic regression | Implemented the clustering, outlier and classifier comparisons, grouped folds and feature selection. |
+| Ertugrul Yurtseven | BIRCH | Local Outlier Factor | Random forest | Implemented the held-out test evaluation, now in notebook 03. |
+| Kazi Boni Amin | Diagonal Gaussian mixture | Elliptic Envelope | XGBoost | Contributed the initial EDA and preprocessing files, integrated the final three notebooks and documented the Colab run. |
 
 ## Run in Google Colab
 
