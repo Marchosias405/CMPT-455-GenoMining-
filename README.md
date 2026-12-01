@@ -23,7 +23,16 @@ cd "$(dirname "$(find "$work" -name requirements.txt -print -quit)")"
 python -m pip install -q uv
 uv venv --python 3.12 .venv
 uv pip install --python .venv/bin/python -r requirements.txt
+export IPYTHONDIR="$work/ipython" JUPYTER_CONFIG_DIR="$work/jupyter-config"
 .venv/bin/python -m ipykernel install --sys-prefix --name python3
+.venv/bin/python - <<'PY'
+import json, sys
+from pathlib import Path
+spec = Path(sys.prefix) / "share/jupyter/kernels/python3/kernel.json"
+kernel = json.loads(spec.read_text())
+kernel["argv"].append("--IPKernelApp.kernel_class=ipykernel.ipkernel.IPythonKernel")
+spec.write_text(json.dumps(kernel))
+PY
 JUPYTER_PATH="$PWD/.venv/share/jupyter" .venv/bin/jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=7200 notebooks/*.ipynb
 zip -q /content/executed.zip notebooks/*.ipynb
 ```
