@@ -1,68 +1,83 @@
-# Hospital Readmission: EDA & Preprocessing
+# Hospital readmission among patients with diabetes
 
-**Team:** Simon Doan · Ertugrul Yurtseven · Kazi Boni Amin
+Simon Doan, Ertugrul Yurtseven and Kazi Boni Amin · GenoMining
 
-Explore diabetes hospital encounters and prepare inputs for predicting recorded readmission within 30 days at discharge. For example, compare prior inpatient visits across readmission groups. This stage covers **EDA and preprocessing**, with no prediction accuracy claimed.
+Can information available at discharge identify encounters followed by a recorded return within 30 days? We use the [UCI Diabetes 130-US Hospitals dataset](https://doi.org/10.24432/C5230J) (1999–2008, CC BY 4.0). The two original CSVs are in `data/`. Of 101,766 encounters, 99,343 remained after excluding death and hospice discharges. Of these, 11,314 had an early readmission.
 
-## Run it
-
-Install **Git and Python 3.12**. In **PowerShell**, paste these commands and enter the repository's HTTPS clone URL when prompted. This README and notebook should be at the repository root.
-
-```powershell
-$repoUrl = Read-Host 'Repository HTTPS clone URL'
-git clone "$repoUrl" readmission-eda
-cd readmission-eda
-```
-
-Already copied/downloaded the folder? Open PowerShell inside it and start here:
-
-```powershell
-py -3.12 -m venv ..\.eda-venv
-..\.eda-venv\Scripts\python.exe -m pip install -r requirements.txt
-..\.eda-venv\Scripts\python.exe -m ipykernel install --sys-prefix --name python3
-..\.eda-venv\Scripts\python.exe -m nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=900 EDA_Preprocessing.ipynb
-```
-
-- Rerun the **last command** to regenerate the notebook outputs, figures and prepared data. The report stays unchanged.
-- Open the notebook in VS Code: expect **14 executed code cells, four figures and six PASS checks** in the final cell.
-- Allow a few minutes and about 2 GB free RAM. Internet is needed for cloning/package installation; analysis uses bundled data. Tested with Python 3.12.14 on Windows; minor numerical differences across computers are possible.
-- **macOS/Linux:** Inside the cloned/copied folder, replace `py -3.12` with `python3.12` and the Windows Python path with `../.eda-venv/bin/python`.
-
-## Dataset
-
-- **[Diabetes 130 US Hospitals, 1999–2008](https://doi.org/10.24432/C5230J)**, UCI: **101,766 encounters, 71,518 patients, 50 columns**.
-- Bundled unchanged: `data/diabetic_data.csv` (encounters) and `data/IDS_mapping.csv` (admission/discharge code descriptions). The notebook verifies the encounter-file checksum.
-- **Attribution:** John Clore, Krzysztof Cios, Jon DeShazo and Beata Strack; [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The processing below produces derived data.
-
-## Methods
-
-- **Filter/label:** Exclude death/hospice discharge codes **11, 13, 14, 19, 20, 21**. Target: `<30` → 1; `>30`/`NO` → 0. IDs are excluded from predictors.
-- **Split:** Approximately **60/20/20%** development/calibration/test, with no patient overlap; seed **459**. EDA and learned preprocessing use development data only.
-- **Clean:** Check duplicates/ranges; `?` is missing, laboratory `None` means “not performed.” Drop >95%-missing or constant inputs; group ICD-9 diagnoses.
-- **Transform:** Numeric median imputation and standardization; categorical `Missing` imputation and one-hot encoding, grouping rare levels (<25 records).
-- **Select:** Mutual information selects **20 whole inputs before encoding**.
-- **Outliers/PCA:** Flag with 1.5×IQR and Isolation Forest (3%); retain all rows, with no synthetic augmentation. Separately apply PCA to all 216 encoded columns to retain ≥95% variance.
-
-## Results
-
-- **99,343 eligible encounters; 11.39% early readmission.** Development/calibration/test: **59,670 / 19,746 / 19,927** encounters.
-- Five inputs dropped; **42 retained → 20 selected → 147 encoded columns**. Prepared matrix: **59,670 × 147**.
-- **65 PCA components retain 95.11% variance**. Strongest absolute numeric Spearman correlation: **0.463** (stay length vs. medications).
-- Development data: **96.81% missing weight; 1,791 Isolation Forest flags**, with no outlier removal. Class imbalance and missingness are key challenges.
-
-Associations are not causal; PCA variance is not prediction accuracy. Later cross-validation must refit preprocessing and selection inside each training fold.
-
-## Files
-
-| File | Purpose |
+| Run in order | What it does |
 |---|---|
-| `EDA_Preprocessing.ipynb` | All analysis, explanations, figures and checks. |
-| `config.json` / `requirements.txt` | Analysis settings / pinned Python packages. |
-| `data/` | Two source CSVs described above. |
-| `outputs/figures/` | Four PNGs: missingness/classes, distributions, correlations, selection/PCA. |
-| `outputs/prepared/development_top20.npz` | Sparse feature matrix; load with `scipy.sparse.load_npz`. |
-| `outputs/prepared/development_row_index.csv` | Matching row order, IDs and target. |
-| `outputs/prepared/encoded_feature_names.csv` | Matching matrix column order/names. |
-| `Report.pdf` | Reference report with Ctrl+F terms connecting explanations to code; review before submitting. |
+| [01 · EDA and preparation](notebooks/01_eda_preprocessing.ipynb) | Verifies the source, defines the outcome, splits by patient, explores missingness and distributions, and writes the cohort. |
+| [02 · Clustering and outliers](notebooks/02_clustering_outliers.ipynb) | Compares three clusterers at 3, 5 and 8 groups and three detectors on a shared sample of 12,000. BIRCH achieved the highest sampled silhouette (0.218). All flagged encounters were retained. |
+| [03 · Classification](notebooks/03_classification.ipynb) | Trains logistic regression, random forest and XGBoost with all eligible inputs and the top 20. Each training fold fits its own selector and encoder. The selected models pass directly to calibration and held-out evaluation. |
 
-**Flow:** data + config → notebook → figures + prepared data. Finalize the report, then ZIP the folder as **EDA_Preprocessing.zip**, under **30,000,000 bytes**; exclude environments and caches.
+**Results.** XGBoost with all 42 inputs had held-out average precision of 0.2392 against a constant-risk baseline of 0.1150. At a probability threshold of 0.5 its calibrated version detected 99 of 2,291 early returns. Open notebook 03 for the confusion matrices and curves.
+
+## Where to check the grading criteria
+
+| Criterion | Evidence in the saved notebooks |
+|---|---|
+| Clustering (20) | In 02, compare the MiniBatch K-Means, BIRCH and Gaussian mixture scatter plots and the table of silhouette, Calinski–Harabasz and Davies–Bouldin scores. |
+| Outliers (15) | In 02, compare Isolation Forest, Local Outlier Factor and Elliptic Envelope. Each has a plot and utilization profile. The final tables compare readmission rates and pairwise flag overlap. |
+| Feature selection (10) | In 01, inspect the mutual-information ranking. In 03, compare all inputs with the fold-specific top 20 using the same patients, average precision and final fit time. |
+| Classification (30) | In 03, inspect patient overlap for all five folds, all six model/feature combinations, held-out metrics, confusion matrices and ROC curves. |
+| Tuning (15) | In 03, compare each baseline with four randomized configurations. The model comparison shows the winning settings and change in cross-validation average precision. |
+| Readability and execution | Each numbered notebook has task headings and saved outputs. Run 01, 02 and 03 in order using either procedure below. |
+
+## Run locally
+
+Open PowerShell in the folder containing this README. Use Python 3.12.
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m ipykernel install --sys-prefix --name python3
+.\.venv\Scripts\jupyter.exe nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=7200 notebooks/01_eda_preprocessing.ipynb notebooks/02_clustering_outliers.ipynb notebooks/03_classification.ipynb
+```
+
+## Run in Google Colab
+
+From this project folder, create a small upload containing the three notebooks, requirements and original CSVs. Paste this into PowerShell, then upload the resulting `team.zip` to the **Files** sidebar of a fresh CPU Colab session.
+
+```powershell
+@'
+from pathlib import Path
+from zipfile import ZipFile, ZIP_DEFLATED
+with ZipFile("team.zip", "w", ZIP_DEFLATED) as bundle:
+    for path in [Path("requirements.txt"), *Path("notebooks").glob("*.ipynb"), *Path("data").glob("*.csv")]:
+        bundle.write(path)
+'@ | py -3.12 -
+```
+
+Paste the cell below into a blank notebook and run it. The environment uses Python 3.12. Allow time for notebook 03 to complete five-fold tuning.
+Open the downloaded `executed_notebooks.zip` to see all three notebooks with outputs. The last code cell in 03 prints `PASS`. The project folder in the runtime also contains predictions, metrics and figures under `outputs/`.
+
+```python
+from pathlib import Path
+from zipfile import ZipFile, ZIP_DEFLATED
+from tempfile import mkdtemp
+import subprocess, sys
+from google.colab import files
+
+job = Path(mkdtemp(dir='/content'))
+with ZipFile('/content/team.zip') as archive:
+    archive.extractall(job)
+root = next(job.rglob('notebooks/03_classification.ipynb')).parents[1]
+subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', 'uv'], check=True)
+uv = [sys.executable, '-m', 'uv']
+env = job / 'env'
+subprocess.run(uv + ['venv', '--python', '3.12', str(env)], check=True)
+python = str(env / 'bin/python')
+subprocess.run(uv + ['pip', 'install', '--python', python, '-r', str(root / 'requirements.txt')], check=True)
+subprocess.run([python, '-m', 'ipykernel', 'install', '--sys-prefix', '--name', 'python3'], check=True)
+books = sorted((root / 'notebooks').glob('*.ipynb'))
+assert len(books) == 3
+subprocess.run([str(env / 'bin/jupyter'), 'nbconvert', '--to', 'notebook', '--execute',
+                '--inplace', '--ExecutePreprocessor.timeout=7200', *map(str, books)], cwd=root, check=True)
+bundle = job / 'executed_notebooks.zip'
+with ZipFile(bundle, 'w', ZIP_DEFLATED) as archive:
+    for book in books:
+        archive.write(book, book.name)
+files.download(str(bundle))
+```
+
+**Verify the report.** Compare the tables in the [reference draft](reports/Final_Report_Reference.pdf) with `cluster_comparison.csv`, `outlier_comparison.csv`, `model_selection.csv` and `05_test_metrics.csv` under `outputs/tables/`. The `05_` prefix is retained from the original evaluation notebook. Fit times depend on the machine. The team prepares its own course submission report.

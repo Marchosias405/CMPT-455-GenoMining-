@@ -1,0 +1,4 @@
+,Isolation Forest,Local Outlier Factor,Elliptic Envelope
+Isolation Forest,1.0,0.13744075829383887,0.23711340206185566
+Local Outlier Factor,0.13744075829383887,1.0,0.03299856527977044
+Elliptic Envelope,0.23711340206185566,0.03299856527977044,1.0

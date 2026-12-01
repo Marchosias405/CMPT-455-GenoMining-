@@ -1,0 +1,14 @@
+{
+  "selected_experiment": "xgboost__all",
+  "selection_metric": "development grouped-CV average precision",
+  "selection_cv_ap": 0.23168285498209645,
+  "selection_used_test": false,
+  "model_choices_source": "03_classification.ipynb",
+  "preprocessing_fit_split": "development",
+  "base_model_fit_split": "development",
+  "calibration": "sigmoid on independent calibration patients; base models frozen",
+  "threshold": 0.5,
+  "test_encounters": 19927,
+  "test_patients": 14005,
+  "patient_overlap_between_splits": 0
+}

@@ -1,0 +1,5 @@
+# Preserve the published UCI source bytes and notebook 01's checksum on every OS.
+data/diabetic_data.csv binary
+data/IDS_mapping.csv binary
+*.pdf binary
+*.docx binary
