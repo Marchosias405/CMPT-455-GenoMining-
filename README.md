@@ -6,53 +6,32 @@ Predict **recorded readmission within 30 days at discharge** using the UCI Diabe
 130-US Hospitals dataset. The analysis covers EDA, clustering, outlier detection,
 feature selection, classification, tuning and held-out evaluation.
 
-## Install and run
+## Run in Google Colab
 
-Python **3.12** is recommended. Start in the project root:
+Open the notebooks in order and select **Runtime → Run all** in each one.
 
-```bash
-python -m pip install -r requirements.txt
-python -m notebook
-```
-
-Select the Python environment where the requirements were installed. Run every
-cell in the following order, saving the executed notebook outputs:
-
-| Notebook | Work | Required input / generated handoff |
+| Notebook | Work | Input and output |
 |---|---|---|
-| `notebooks/01_data_preparation_eda.ipynb` | Validate source data, define patient splits, EDA, exploratory MI and PCA | Raw CSV → `data/processed/cohort.csv` |
-| `notebooks/02_clustering_outliers.ipynb` | Three clustering methods and three outlier detectors | Development partition of cohort |
-| `notebooks/03_training_evaluation.ipynb` | Patient-grouped CV, fold-specific preprocessing/MI, three classifier families, random search, calibration and held-out evaluation | Cohort → CV/test tables and figures |
+| [01 · Data preparation and EDA](https://colab.research.google.com/github/Marchosias405/CMPT-455-GenoMining-/blob/colab-runnable/notebooks/01_data_preparation_eda.ipynb) | Validate source data, define patient splits, EDA, exploratory MI and PCA | Kaggle CSV → `data/processed/cohort.csv` |
+| [02 · Clustering and outlier detection](https://colab.research.google.com/github/Marchosias405/CMPT-455-GenoMining-/blob/colab-runnable/notebooks/02_clustering_outliers.ipynb) | Three clustering methods and three outlier detectors | Cohort → comparison tables |
+| [03 · Training and evaluation](https://colab.research.google.com/github/Marchosias405/CMPT-455-GenoMining-/blob/colab-runnable/notebooks/03_training_evaluation.ipynb) | Patient-grouped CV, fold-specific preprocessing and MI, model tuning, calibration and held-out evaluation | Cohort → CV and test tables and figures |
 
-Run 01 first, then 02 and 03. Each notebook runs independently in a fresh kernel
-once its required input exists. 03 shares its fitted objects between training and
-evaluation, so no model handoff file or repeated base-classifier fitting is needed.
-Restart 03's kernel and run all its cells when changing its code or the cohort.
+The setup cells install the pinned analysis packages in Colab. Notebook 01 downloads
+and verifies `diabetic_data.csv` from the public Kaggle mirror. Notebooks 02 and 03
+reuse the cohort when available and regenerate it from Kaggle in a fresh runtime.
+Results appear under `outputs/` in each notebook's Files panel.
 
-**Google Colab / Kaggle:** upload or clone the project, change to its root with
-`%cd /path/to/project`, and run `%pip install -r requirements.txt`. If installation
-changes already-imported libraries, restart the runtime and return to the project
-root before running the cells. Keep the same project files/output directory
-available between notebooks, or rerun 01 after a runtime reset. No GPU is
-needed. The notebooks use relative paths from either the root or `notebooks/`.
+For local Jupyter, install `requirements.txt` in the notebook's Python environment
+and run the notebooks from the project root or its `notebooks/` folder. Allow several
+minutes for training and tuning. PCA and the dense development CSV can use several
+GB of RAM. CPU runtimes are sufficient.
 
-Allow several minutes for training and tuning; runtime depends on the computer.
-01 also writes a dense development CSV, and PCA uses a dense matrix. Use a runtime
-with several GB of available RAM. Timings printed in 03 are measured results,
-not portable speed guarantees.
+## Dataset
 
-## Download the dataset
-
-The code ZIP intentionally does **not** contain a dataset.
-
-1. Open [UCI Diabetes 130-US Hospitals, 1999–2008](https://doi.org/10.24432/C5230J).
-2. Select **Download** and extract the downloaded archive.
-3. Copy `diabetic_data.csv` to `<project root>/data/diabetic_data.csv`; create the
-   `data/` folder if needed. Avoid an extra nested dataset directory.
-4. `IDS_mapping.csv` describes admission/discharge codes. You may put it in
-   `data/` for reference; the notebooks do not require it for execution.
-5. Run notebook 01 to regenerate the cohort and split columns. Do not manually
-   divide the data or download a different processed version.
+The notebooks download the [Kaggle mirror](https://www.kaggle.com/datasets/brandao/diabetes)
+of [UCI Diabetes 130-US Hospitals, 1999–2008](https://doi.org/10.24432/C5230J).
+The Kaggle CSV is normalized to LF line endings and checked against the project
+reference before use.
 
 The source has 101,766 encounters, 71,518 patients and 50 columns. The cohort
 excludes death/hospice discharge codes 11, 13, 14, 19, 20 and 21. Target `<30` is 1;
