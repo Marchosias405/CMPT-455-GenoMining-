@@ -6,7 +6,7 @@ We use information available at discharge to estimate whether a patient will hav
 
 ## Run and test in Google Colab
 
-1. [Download the rubric-review ZIP](https://github.com/Marchosias405/CMPT-455-GenoMining-/archive/refs/heads/rubric-review.zip). Keep it zipped. It includes the dataset.
+1. [Download the project ZIP](https://github.com/Marchosias405/CMPT-455-GenoMining-/archive/refs/heads/main.zip). Keep it zipped. It includes the dataset.
 2. Open a [blank Google Colab notebook](https://colab.research.google.com/#create=true) and keep the default CPU runtime.
 3. Copy the entire cell below, paste it into the first code cell, and press **Shift+Enter**. When **Choose Files** appears, select the ZIP from step 1. Allow roughly **10–30 minutes** for all three notebooks.
 
@@ -19,12 +19,12 @@ import io
 import subprocess
 
 uploaded = files.upload()
-assert len(uploaded) == 1, "Choose the single rubric-review ZIP from step 1."
+assert len(uploaded) == 1, "Choose the single project ZIP from step 1."
 with TemporaryDirectory() as folder:
     with ZipFile(io.BytesIO(next(iter(uploaded.values())))) as project:
         project.extractall(folder)
     runner = next(Path(folder).rglob("scripts/run_colab.sh"), None)
-    assert runner, "Download the latest rubric-review ZIP from step 1 and try again."
+    assert runner, "Download the latest project ZIP from step 1 and try again."
     subprocess.run(["bash", str(runner)], check=True)
 
 files.download("/content/verified-run.zip")
@@ -51,7 +51,7 @@ files.download("/content/verified-run.zip")
 ## Run locally in PowerShell
 
 ```powershell
-git clone --branch rubric-review --single-branch https://github.com/Marchosias405/CMPT-455-GenoMining-.git GenoMining
+git clone --branch main --single-branch https://github.com/Marchosias405/CMPT-455-GenoMining-.git GenoMining
 cd GenoMining
 py -3.12 -m venv .venv
 .\.venv\Scripts\python -m pip install -r requirements.txt
