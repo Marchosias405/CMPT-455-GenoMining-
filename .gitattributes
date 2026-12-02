@@ -3,3 +3,4 @@ data/diabetic_data.csv binary
 data/IDS_mapping.csv binary
 *.pdf binary
 *.docx binary
+*.sh text eol=lf
