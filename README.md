@@ -1,4 +1,4 @@
-# Predicting hospital readmission among patients with diabetes
+# Predicting Hospital Readmission among Patients with Diabetes
 
 **Team GenoMining**
 
