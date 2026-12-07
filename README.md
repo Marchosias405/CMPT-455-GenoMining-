@@ -1,6 +1,6 @@
 # Predicting Hospital Readmission among Patients with Diabetes
 
-**Team GenoMining**
+**CMPT 455 · Team GenoMining**
 
 We use information available at discharge to estimate whether a patient will have a recorded hospital readmission within 30 days. The two source CSVs are included in `data/`. After excluding death and hospice discharges, 11,314 of 99,343 encounters had an early readmission. [UCI dataset and license](https://doi.org/10.24432/C5230J)
 
@@ -30,7 +30,9 @@ with TemporaryDirectory() as folder:
 files.download("/content/verified-run.zip")
 ```
 
-**Success:** Look for `PASS — all three notebooks ran and the report checks passed.` Colab downloads `verified-run.zip` with the executed notebooks, tables and figures. You can also download it from the **Files** sidebar. The [run script](scripts/run_colab.sh) checks the report’s logistic regression AP (0.2221), XGBoost AP (0.2392), ROC-AUC (0.6792) and calibrated detections (99 of 2,291 at threshold 0.5). [Reference report](reports/Final_Report_Reference.pdf)
+When you see `PASS — all three notebooks ran and the report checks passed.`, Colab downloads `verified-run.zip` with the executed notebooks, tables and figures. You can also download it from the **Files** sidebar.
+
+The [run script](scripts/run_colab.sh) checks four held-out results. With all inputs, logistic regression had average precision (AP) of **0.2221**, and XGBoost had AP of **0.2392** and ROC-AUC of **0.6792** before calibration. After sigmoid calibration, XGBoost identified **99 of 2,291** early readmissions at a threshold of 0.5. [Test metrics](outputs/tables/05_test_metrics.csv)
 
 ## What the notebooks do
 
